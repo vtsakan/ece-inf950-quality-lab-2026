@@ -1,0 +1,47 @@
+diff --git a/foodorder/src/foodorder/checkout.py b/foodorder/src/foodorder/checkout.py
+index 84aead5..93d35f5 100644
+--- a/foodorder/src/foodorder/checkout.py
++++ b/foodorder/src/foodorder/checkout.py
+@@ -30,7 +30,7 @@ class CheckoutService:
+     def place_order(self, cart, card_token: str, coupon=0, now: datetime | None = None) -> Order:
+         if cart.is_empty():
+             raise EmptyCartError()
+-        if not self.restaurant.is_open():
++        if not self.restaurant.is_open(now):
+             raise RestaurantClosedError(self.restaurant.name)
+ 
+         amount = pricing.total(cart, coupon, now)
+diff --git a/foodorder/src/foodorder/restaurant.py b/foodorder/src/foodorder/restaurant.py
+index c41f6cb..05378dc 100644
+--- a/foodorder/src/foodorder/restaurant.py
++++ b/foodorder/src/foodorder/restaurant.py
+@@ -2,16 +2,24 @@
+ 
+ from __future__ import annotations
+ 
++from collections.abc import Callable
+ from datetime import datetime, time
+ 
+ 
+ class Restaurant:
+-    def __init__(self, name: str, opens: time = time(11, 0), closes: time = time(23, 30)) -> None:
++    def __init__(
++        self,
++        name: str,
++        opens: time = time(11, 0),
++        closes: time = time(23, 30),
++        clock: Callable[[], datetime] = datetime.now,
++    ) -> None:
+         self.name = name
+         self.opens = opens
+         self.closes = closes
++        self._clock = clock
+ 
+-    def is_open(self) -> bool:
+-        """Επιστρέφει True αν το εστιατόριο δέχεται παραγγελίες τώρα."""
+-        now = datetime.now().time()
+-        return self.opens <= now < self.closes
++    def is_open(self, now: datetime | None = None) -> bool:
++        """Επιστρέφει True αν το εστιατόριο δέχεται παραγγελίες τη στιγμή now (NFR-04)."""
++        now = now or self._clock()
++        return self.opens <= now.time() < self.closes
