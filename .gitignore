@@ -8,8 +8,11 @@ __pycache__/
 htmlcov/
 .mypy_cache/
 
-# αντίγραφα των λυμένων παραδειγμάτων (labs/week06, labs/week07, labs/week08)
+# αντίγραφα των λυμένων παραδειγμάτων (labs/week06 έως labs/week09)
 foodorder/tests/test_blackbox_w06.py
 foodorder/tests/test_whitebox_w07.py
 foodorder/tests/test_unit_w08.py
 w08_refactor.diff
+foodorder/src/foodorder/api.py
+foodorder/tests/test_api_w09.py
+foodorder/tests/test_contract_w09.py
