@@ -1,0 +1,44 @@
+2026-11-19 12:00:00,008 - INFO  studyroom.sweep run bookings_checked=7
+2026-11-19 12:00:00,010 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:01:00,009 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:01:00,011 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:02:00,010 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:02:00,012 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:03:00,011 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:03:00,013 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:04:00,008 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:04:00,010 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:05:00,009 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:05:00,011 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:06:00,010 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:06:00,012 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:07:00,012 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:07:00,014 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:08:00,008 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:08:00,010 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:09:00,009 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:09:00,011 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:10:00,011 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:10:00,013 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:11:00,012 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:11:00,014 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:12:00,008 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:12:00,010 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:13:00,009 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:13:00,011 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:14:00,011 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:14:00,013 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:15:00,012 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:15:00,014 - INFO  studyroom.sweep done no_show=0
+2026-11-19 12:16:00,011 - INFO  studyroom.sweep run bookings_checked=6
+2026-11-19 12:16:00,013 - INFO  studyroom.booking no_show booking=b-51c3 student=1002 room=Α-1 start=2026-11-19T12:00
+2026-11-19 12:16:00,014 - INFO  studyroom.booking no_show booking=b-51d0 student=2207 room=Β-2 start=2026-11-19T12:00
+2026-11-19 12:16:00,016 - INFO  studyroom.penalties missed student=1002 count=3 limit=3
+2026-11-19 12:16:00,017 - WARN  studyroom.penalties block student=1002 until=2026-12-03T12:16 auto_cancelled=1
+2026-11-19 12:16:00,019 - INFO  studyroom.notify block_notice student=1002 cancelled=b-5208
+2026-11-19 12:16:00,020 - INFO  studyroom.penalties missed student=2207 count=1 limit=3
+2026-11-19 12:16:00,022 - INFO  studyroom.sweep done no_show=2
+2026-11-19 12:31:44,120 9a03be71 INFO  studyroom.api POST /bookings student=1002 room=Α-1 start=2026-11-20T10:00 hours=1 members=0
+2026-11-19 12:31:44,371 9a03be71 DEBUG studyroom.auth userinfo student=1002 249 ms
+2026-11-19 12:31:44,373 9a03be71 DEBUG studyroom.booking validate student=1002 room=Α-1 start=2026-11-20T10:00 result=rejected
+2026-11-19 12:31:44,374 9a03be71 INFO  studyroom.api 409 POST /bookings detail="Ο λογαριασμός είναι σε αποκλεισμό έως 03/12 12:16" 254 ms
