@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>foodorder</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #fafafa; color: #222; }
+  .top { background: #d62d20; padding: 10px 16px; display: flex; align-items: center; gap: 10px; }
+  .top img { height: 28px; }
+  .top span { color: #fff; font-size: 14px; }
+  .wrap { max-width: 420px; margin: 0 auto; padding: 16px; }
+  .ttl { font-weight: bold; font-size: 20px; margin: 12px 0; }
+  .sub { font-weight: bold; font-size: 16px; margin: 18px 0 8px; }
+  .item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; }
+  .qty { display: flex; align-items: center; gap: 4px; }
+  .qty button { width: 18px; height: 18px; font-size: 11px; padding: 0; border: 1px solid #ccc; background: #fff; }
+  .x { color: #bbb; cursor: pointer; font-size: 13px; margin-left: 8px; }
+  .muted { color: #aaa; font-size: 12px; }
+  .sum { display: flex; justify-content: space-between; padding: 4px 0; }
+  input { width: 100%; box-sizing: border-box; padding: 10px; margin: 6px 0; border: 1px solid #ddd; font-size: 15px; }
+  input:focus { outline: none; }
+  input.bad { border-color: #e53935; }
+  .pay { background: #d62d20; color: #fff; text-align: center; padding: 14px; margin-top: 16px; border-radius: 6px; cursor: pointer; }
+  .timer { background: #fff3cd; color: #b38f00; font-size: 12px; padding: 6px 10px; margin-bottom: 10px; }
+  .err { color: #e53935; font-size: 12px; display: none; }
+</style>
+</head>
+<body>
+<div class="top"><img src="logo.png"><span>Πιτσαρία · Παράδοση σε 35′</span></div>
+<div class="wrap">
+  <div class="timer" id="timer">Η συνεδρία λήγει σε <b id="sec">90</b> s</div>
+  <div class="ttl">Το καλάθι σου</div>
+
+  <div class="item"><span>Μαργαρίτα</span>
+    <span class="qty"><button onclick="q(0,-1)">−</button><span id="q0">2</span><button onclick="q(0,1)">+</button>
+    <span class="x" onclick="del(this)">✕</span></span></div>
+  <div class="item"><span>Νερό 1L</span>
+    <span class="qty"><button onclick="q(1,-1)">−</button><span id="q1">1</span><button onclick="q(1,1)">+</button>
+    <span class="x" onclick="del(this)">✕</span></span></div>
+  <div class="item"><span>Μπακλαβάς</span>
+    <span class="qty"><button onclick="q(2,-1)">−</button><span id="q2">1</span><button onclick="q(2,1)">+</button>
+    <span class="x" onclick="del(this)">✕</span></span></div>
+
+  <div class="sum"><span>Υποσύνολο</span><span>20,60 €</span></div>
+  <div class="sum muted"><span>Έκπτωση happy hour</span><span>—</span></div>
+  <div class="muted">Τα έξοδα αποστολής υπολογίζονται στο επόμενο βήμα.</div>
+
+  <div class="sub">Κουπόνι</div>
+  <input placeholder="Κωδικός κουπονιού">
+
+  <div class="sub">Πληρωμή</div>
+  <input id="card" placeholder="Αριθμός κάρτας" class="bad">
+  <div class="err" id="cerr" style="display:block">ERR_402</div>
+  <input placeholder="ΜΜ/ΕΕ">
+  <input placeholder="CVV">
+  <input placeholder="Email για την απόδειξη">
+
+  <div class="pay" onclick="pay()">Pay now · 20,60 €</div>
+  <p class="muted">Πατώντας «Πληρωμή» αποδέχεστε τους όρους χρήσης.</p>
+</div>
+<script>
+  let s = 90;
+  const t = setInterval(() => { s--; document.getElementById('sec').textContent = s;
+    if (s <= 0) { clearInterval(t); location.reload(); } }, 1000);
+  function q(i, d) { const e = document.getElementById('q' + i); e.textContent = Math.max(0, +e.textContent + d); }
+  function del(el) { el.closest('.item').remove(); }
+  function pay() { document.querySelector('.pay').style.opacity = .6; }
+</script>
+</body>
+</html>

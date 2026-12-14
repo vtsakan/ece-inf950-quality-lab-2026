@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>StudyRoom</title>
+<style>
+  body { font-family: "Segoe UI", Roboto, sans-serif; margin: 0; background: #f4f6f8; color: #1d2733; }
+  header { background: #1f4e79; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; }
+  header .me { font-size: 13px; opacity: .85; }
+  main { max-width: 440px; margin: 0 auto; padding: 14px; }
+  .h { font-size: 19px; font-weight: 600; margin: 10px 0 6px; }
+  .h2 { font-size: 15px; font-weight: 600; margin: 16px 0 6px; }
+  .banner { background: #e8f1fb; color: #6b8bb0; font-size: 13px; padding: 8px 10px; border-radius: 4px; }
+  .days { display: flex; gap: 6px; overflow-x: auto; margin: 8px 0; }
+  .day { padding: 8px 10px; background: #fff; border: 1px solid #d5dde6; border-radius: 4px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+  .day.on { background: #1f4e79; color: #fff; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 12px; }
+  td { border: 1px solid #e3e8ee; text-align: center; height: 30px; }
+  td.r { text-align: left; padding-left: 6px; font-weight: 600; }
+  td.free { background: #c8e6c9; cursor: pointer; }
+  td.busy { background: #ffcdd2; }
+  td.sel { background: #2e7d32; }
+  td.off { background: #f1f3f5; color: #c3c9cf; }
+  .legend { font-size: 11px; color: #9aa5b1; margin: 6px 0; }
+  input, select { width: 100%; box-sizing: border-box; padding: 9px; border: 1px solid #ccd5df; border-radius: 4px; font-size: 14px; margin: 4px 0; }
+  *:focus { outline: none; }
+  .btn { background: #1f4e79; color: #fff; text-align: center; padding: 13px; border-radius: 6px; margin-top: 14px; cursor: pointer; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #c62828; color: #fff; padding: 10px 14px; border-radius: 6px; font-size: 13px; display: none; }
+  .mine { background: #fff; border: 1px solid #e3e8ee; border-radius: 6px; padding: 10px; margin: 6px 0; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+  .mine .st { font-family: monospace; color: #8a96a3; }
+  .mine .c { color: #c62828; cursor: pointer; font-size: 12px; }
+</style>
+</head>
+<body>
+<header><b>StudyRoom</b><span class="me">1002 · Logout</span></header>
+<main>
+  <div class="banner" id="open">Οι κρατήσεις για την εβδομάδα 14–19/12 ανοίγουν σε <b id="cd">00:00:12</b></div>
+
+  <div class="h">Νέα κράτηση</div>
+  <div class="days">
+    <div class="day on">Δευ 14</div><div class="day">Τρι 15</div><div class="day">Τετ 16</div>
+    <div class="day">Πεμ 17</div><div class="day">Παρ 18</div><div class="day">Σαβ 19</div>
+  </div>
+
+  <table id="grid">
+    <tr><td></td><td>09</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td></tr>
+    <tr><td class="r">Α-1</td><td class="busy"></td><td class="free"></td><td class="free"></td><td class="busy"></td><td class="free"></td><td class="free"></td><td class="busy"></td><td class="free"></td></tr>
+    <tr><td class="r">Α-2</td><td class="free"></td><td class="busy"></td><td class="busy"></td><td class="free"></td><td class="free"></td><td class="busy"></td><td class="free"></td><td class="free"></td></tr>
+    <tr><td class="r">Β-1</td><td class="free"></td><td class="free"></td><td class="busy"></td><td class="busy"></td><td class="free"></td><td class="free"></td><td class="free"></td><td class="busy"></td></tr>
+    <tr><td class="r">Β-2</td><td class="busy"></td><td class="free"></td><td class="free"></td><td class="free"></td><td class="busy"></td><td class="free"></td><td class="free"></td><td class="free"></td></tr>
+    <tr><td class="r">Γ-1</td><td class="free"></td><td class="free"></td><td class="free"></td><td class="busy"></td><td class="busy"></td><td class="free"></td><td class="busy"></td><td class="free"></td></tr>
+    <tr><td class="r">Α-ΙΣ</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td></tr>
+  </table>
+  <div class="legend">Πατήστε ένα πράσινο κελί για να επιλέξετε ώρα.</div>
+
+  <div class="h2">Διάρκεια</div>
+  <select><option>1 ώρα</option><option>2 ώρες</option></select>
+
+  <div class="h2">Μέλη ομάδας</div>
+  <input placeholder="ΑΜ μέλους">
+  <input placeholder="ΑΜ μέλους">
+  <div style="font-size:12px;color:#1f4e79;cursor:pointer" onclick="addMember()">+ Add member</div>
+
+  <div class="btn" onclick="book()">Κράτηση</div>
+
+  <div class="h">Οι κρατήσεις μου</div>
+  <div class="mine"><span>Β-1 · Τρι 8/12 10:00–12:00</span><span class="st">active</span><span class="c" onclick="this.parentNode.remove()">Ακύρωση</span></div>
+  <div class="mine"><span>Α-2 · Πεμ 3/12 14:00–15:00</span><span class="st">late_cancel</span></div>
+  <div class="mine"><span>Α-1 · Τετ 25/11 12:00–13:00</span><span class="st">no_show</span></div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+  let left = 12;
+  const tick = setInterval(() => {
+    left--;
+    document.getElementById('cd').textContent = '00:00:' + String(Math.max(left, 0)).padStart(2, '0');
+    if (left <= 0) { clearInterval(tick); location.reload(); }
+  }, 1000);
+  document.querySelectorAll('td.free').forEach(td => td.onclick = () => {
+    document.querySelectorAll('td.sel').forEach(x => x.className = 'free');
+    td.className = 'sel';
+  });
+  function addMember() {
+    const i = document.createElement('input'); i.placeholder = 'ΑΜ μέλους';
+    document.querySelector('.btn').before(i);
+  }
+  function book() {
+    const t = document.getElementById('toast');
+    t.textContent = 'Σφάλμα 409';
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2000);
+  }
+</script>
+</body>
+</html>

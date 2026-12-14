@@ -2,7 +2,7 @@
 
 Χειμερινό εξάμηνο 2026–27 · Δευτέρα 13:00–17:00 · Πανεπιστήμιο Πελοποννήσου, Τμήμα ΗΜΜΥ
 
-**Γρήγοροι σύνδεσμοι:** [Εργασία StudyRoom](assignment/README.md) · [Εβδομάδα 10: περιστατικά της πιλοτικής λειτουργίας και ερωτήματα](assignment/week10.md) · [Κείμενο εργασίας σε Word](assignment/StudyRoom_ergasia.docx) · [Εργαστήριο Εβδομάδας 10](labs/week10/LAB.md) · [Λυμένο παράδειγμα Εβδομάδας 10](labs/week10/SOLVED.md) · [Κώδικας StudyRoom 0.1](studyroom/README.md) · [Υποδείγματα παραδοτέων](templates/README.md) · [Ρουμπρίκες](templates/RUBRICS.md) · [Σύστημα αναφοράς foodorder](foodorder/README.md)
+**Γρήγοροι σύνδεσμοι:** [Εργασία StudyRoom](assignment/README.md) · [Εβδομάδα 11: μη λειτουργικός έλεγχος και ερωτήματα](assignment/week11.md) · [Κείμενο εργασίας σε Word](assignment/StudyRoom_ergasia.docx) · [Εργαστήριο Εβδομάδας 11](labs/week11/LAB.md) · [Λυμένο παράδειγμα Εβδομάδας 11](labs/week11/SOLVED.md) · [Κώδικας StudyRoom 0.1](studyroom/README.md) · [Υποδείγματα παραδοτέων](templates/README.md) · [Ρουμπρίκες](templates/RUBRICS.md) · [Σύστημα αναφοράς foodorder](foodorder/README.md)
 
 
 ## Πώς λειτουργεί το εργαστήριο
