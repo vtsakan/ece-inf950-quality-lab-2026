@@ -1,0 +1,17 @@
+# Η ροή της προθέρμανσης της διάλεξης (Εβδομάδα 12). Πράσινη σε κάθε commit.
+# Για τον έλεγχο με το local_ci.py --lint-only· δεν προορίζεται για χρήση.
+name: ci
+on:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v6
+      - run: pip install -e "studyroom[dev]"
+      - run: ruff check . || true
+      - run: pytest -q --cov=studyroom --cov-fail-under=0
+      - run: pytest -q -m "not slow" -p no:randomly

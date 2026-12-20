@@ -1,0 +1,75 @@
+# Ροή ποιότητας για το foodorder (Εβδομάδα 12, Μέρος Α).
+#
+# ΔΕΝ μπαίνει στο .github/workflows/ του αποθετηρίου του μαθήματος. Για να τρέξει
+# στο GitHub, αντιγράψτε τη σε .github/workflows/ ενός δικού σας αποθετηρίου που
+# έχει τον φάκελο foodorder/ στη ρίζα. Τοπικά, από τη ρίζα του αποθετηρίου του μαθήματος:
+#     python assignment/week12/tools/local_ci.py labs/week12/foodorder_quality.yml
+
+name: foodorder-quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: foodorder
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: foodorder/pyproject.toml
+
+      - name: Εγκατάσταση
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" mypy bandit pip-audit
+
+      - name: Στατική ανάλυση (ruff)
+        run: ruff check .
+
+      - name: Ρολόι μόνο σε ένα σημείο (ruff DTZ)
+        run: ruff check --select DTZ src
+
+      - name: Τύποι (mypy)
+        run: mypy src
+
+      - name: Tests και κάλυψη διακλαδώσεων
+        run: >
+          python -m pytest -p no:randomly
+          --cov=foodorder --cov-branch --cov-report=term --cov-report=xml:coverage.xml
+          --cov-fail-under=80
+
+      - name: Ασφάλεια κώδικα (bandit, μέτρια και υψηλή σοβαρότητα)
+        run: bandit -q -r src -ll
+
+      - name: Γνωστές ευπάθειες εξαρτήσεων (pip-audit)
+        run: pip-audit --skip-editable
+
+      - name: Αναφορά κάλυψης
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-${{ matrix.python-version }}
+          path: foodorder/coverage.xml
+          if-no-files-found: ignore

@@ -8,7 +8,7 @@ __pycache__/
 htmlcov/
 .mypy_cache/
 
-# αντίγραφα των λυμένων παραδειγμάτων (labs/week06 έως labs/week11)
+# αντίγραφα των λυμένων παραδειγμάτων (labs/week06 έως labs/week12)
 foodorder/tests/test_blackbox_w06.py
 foodorder/tests/test_whitebox_w07.py
 foodorder/tests/test_unit_w08.py
@@ -19,3 +19,9 @@ foodorder/tests/test_contract_w09.py
 foodorder/tests/test_incident_w10.py
 labs/week10/bisect-lab/
 labs/week11/results/
+labs/week12/mut-lab/
+labs/week12/results/
+
+# αρχεία εργαλείων της Εβδομάδας 12 (Hypothesis, minimut)
+.hypothesis/
+*.orig

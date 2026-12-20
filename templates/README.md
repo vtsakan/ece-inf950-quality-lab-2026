@@ -17,7 +17,8 @@
 | 9 | `w09_integration_test_plan.md` · Σχέδιο ελέγχου ολοκλήρωσης | ISO/IEC/IEEE 29119-3 |
 | 10 | `w10_incident_report.md` · Αναφορά περιστατικού και ανάλυση αιτίου | ISO/IEC/IEEE 29119-3 · IEEE 1044 |
 | 11 | `w11_performance_test_report.md` · Αναφορά ελέγχου απόδοσης | ISO/IEC/IEEE 29119-3 · ISO/IEC 25023 |
-| 12 | `w12_quality_gate_spec.md` · Προδιαγραφή quality gate και ροής CI | ISO/IEC 25040 (διεργασία αξιολόγησης) |
+| 12 | `w12_quality_gate_spec.md` · Quality gate, ροή CI, μοντέλο ταυτοχρονισμού και ισχύς των tests | ISO/IEC 25040 (διεργασία αξιολόγησης) · ISO/IEC 25010:2023 (φορητότητα) · ISO/IEC/IEEE 14764 (συντήρηση) |
+| 12 | `w12_quality_index.md` · Σημείο εισόδου στην τεκμηρίωση ποιότητας (`quality/README.md`) | ISO/IEC/IEEE 14764 (μετάβαση στη συντήρηση) |
 | 13 | `w13_final_quality_report.md` · Τελική αναφορά ποιότητας | ISO/IEC 25040 · ISO/IEC/IEEE 29119-3 |
 
 Δύο αρχεία ενημερώνονται σε όλο το εξάμηνο: `traceability.csv` (πίνακας ιχνηλασιμότητας) και `CHANGELOG.md` (αλλαγές στα παραδοτέα). Το μητρώο κινδύνων και η προδιαγραφή απαιτήσεων ζουν επίσης όλο το εξάμηνο ως `quality/risks.md` και `quality/requirements.md`. Τα πρώτα τους περιεχόμενα προέρχονται από τα υποδείγματα των Εβδομάδων 1 και 2.

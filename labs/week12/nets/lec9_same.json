@@ -1,0 +1,94 @@
+{
+  "name": "Lec 9: και οι δύο δεσμεύουν πρώτα τη DB",
+  "description": "Η A και η B δεσμεύουν DB και μετά Log. Μετά την εκτέλεση επιστρέφουν και τους δύο πόρους και ξαναρχίζουν.",
+  "places": {
+    "idle_A": 1,
+    "has_DB_A": 0,
+    "run_A": 0,
+    "idle_B": 1,
+    "has_DB_B": 0,
+    "run_B": 0,
+    "free_DB": 1,
+    "free_Log": 1
+  },
+  "transitions": {
+    "lock_DB_A": {
+      "in": {
+        "idle_A": 1,
+        "free_DB": 1
+      },
+      "out": {
+        "has_DB_A": 1
+      }
+    },
+    "lock_Log_A": {
+      "in": {
+        "has_DB_A": 1,
+        "free_Log": 1
+      },
+      "out": {
+        "run_A": 1
+      }
+    },
+    "release_A": {
+      "in": {
+        "run_A": 1
+      },
+      "out": {
+        "idle_A": 1,
+        "free_DB": 1,
+        "free_Log": 1
+      }
+    },
+    "lock_DB_B": {
+      "in": {
+        "idle_B": 1,
+        "free_DB": 1
+      },
+      "out": {
+        "has_DB_B": 1
+      }
+    },
+    "lock_Log_B": {
+      "in": {
+        "has_DB_B": 1,
+        "free_Log": 1
+      },
+      "out": {
+        "run_B": 1
+      }
+    },
+    "release_B": {
+      "in": {
+        "run_B": 1
+      },
+      "out": {
+        "idle_B": 1,
+        "free_DB": 1,
+        "free_Log": 1
+      }
+    }
+  },
+  "invariants": [
+    {
+      "name": "η DB σε μία διεργασία",
+      "places": [
+        "free_DB",
+        "has_DB_A",
+        "run_A",
+        "run_B",
+        "has_DB_B"
+      ],
+      "equals": 1
+    },
+    {
+      "name": "το Log σε μία διεργασία",
+      "places": [
+        "free_Log",
+        "run_A",
+        "run_B"
+      ],
+      "equals": 1
+    }
+  ]
+}
